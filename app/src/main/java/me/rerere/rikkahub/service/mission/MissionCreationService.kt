@@ -257,7 +257,7 @@ class MissionCreationService(
     }
 
     companion object {
-        const val DEFAULT_MISSION_WORKSPACE_NAME: String = "任务工作区"
+        const val DEFAULT_MISSION_WORKSPACE_NAME: String = "Obszar roboczy"
         private const val MAX_TITLE_CHARS: Int = 120
         private const val MAX_GOAL_CHARS: Int = 8_000
         private const val MAX_ACCEPTANCE_ITEMS: Int = 12
