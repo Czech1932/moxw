@@ -40,7 +40,7 @@ object WorkflowTemplates {
             id = "coding",
             name = "Implementacja kodu",
             category = "Programowanie",
-            summary = "从需求到可运行代码：先读代码库，再小步实现，最后按用户路径验证。",
+            summary = "Od wymagań do działającego kodu: najpierw przeczytaj bazę kodu, potem wdrażaj małymi krokami, na końcu zweryfikuj ścieżkę użytkownika.",
             body = """
 # Implementacja kodu
 
@@ -81,7 +81,7 @@ Zamień wymagania w działający, łatwy w utrzymaniu kod i zweryfikuj go na rze
             id = "bugfix",
             name = "Usuwanie błędów",
             category = "Programowanie",
-            summary = "先复现再修复：固定最小复现，定位根因，修复后证明同类问题不再出现。",
+            summary = "Najpierw odtwórz, potem napraw: ustal minimalną reprodukcję, znajdź główną przyczynę, udowodnij, że problem nie występuje ponownie.",
             body = """
 # Usuwanie błędów
 
@@ -122,7 +122,7 @@ Znajdź główną przyczynę błędu i napraw go, jednocześnie udowadniając, �
             id = "visual",
             name = "Twórczość wizualna",
             category = "Sztuka",
-            summary = "从风格板到成套成图：先定视觉语言，再生成、筛选、统一、交付。",
+            summary = "Od moodboardu do gotowego zestawu: najpierw określ język wizualny, potem generuj, selekcjonuj, ujednolicaj i dostarczaj.",
             body = """
 # Twórczość wizualna
 
@@ -163,7 +163,7 @@ Stwórz spójny stylistycznie, gotowy do użycia zestaw prac wizualnych (ilustra
             id = "writing",
             name = "Twórczość literacka",
             category = "Literatura",
-            summary = "从设定到成稿：先立人物与冲突，再写场景，最后统一语气与节奏。",
+            summary = "Od pomysłu do gotowego tekstu: najpierw postacie i konflikt, potem sceny, na końcu ujednolicenie tonu i rytmu.",
             body = """
 # Twórczość literacka
 
@@ -204,7 +204,7 @@ Ukończ dzieło literackie o spójnym tonie, wiarygodnych postaciach i wyraźnym
             id = "research",
             name = "Analiza i badania",
             category = "Badania",
-            summary = "先问对问题，再找一手来源，交叉验证后给出可执行结论。",
+            summary = "Najpierw zadaj właściwe pytania, potem znajdź źródła pierwotne, zweryfikuj krzyżowo i wyciągnij wykonalne wnioski.",
             body = """
 # Analiza i badania
 
@@ -286,7 +286,7 @@ Stwórz dzieło wideo lub audio o kompletnym rytmie, zsynchronizowanym dźwięki
             id = "automation",
             name = "Operacje i automatyzacja",
             category = "Automatyzacja operacji",
-            summary = "把重复流程变成可定时、可检查、失败可恢复的自动任务。",
+            summary = "Zamień powtarzalne procesy w zaplanowane, sprawdzalne zadania automatyczne z możliwością przywrócenia po awarii.",
             body = """
 # Operacje i automatyzacja
 
