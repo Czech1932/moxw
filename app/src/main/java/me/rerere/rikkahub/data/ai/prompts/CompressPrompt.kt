@@ -26,43 +26,40 @@ package me.rerere.rikkahub.data.ai.prompts
  * template still sees the documented set.
  */
 internal val DEFAULT_COMPRESS_PROMPT = """
-    You are writing a handoff summary. The conversation below is about to be dropped from the
-    context of a model that must continue the same task; this summary is what it will have left,
-    alongside the user's recent messages and a separate ledger of completed tool calls.
+    Piszesz podsumowanie przekazania zadania. Poniższa rozmowa wkrótce zostanie usunięta z
+    kontekstu modelu, który musi kontynuować to samo zadanie; to podsumowanie będzie tym, co mu pozostanie,
+    obok ostatnich wiadomości użytkownika i oddzielnego rejestru ukończonych wywołań narzędzi.
 
-    Write in the language the conversation is using (the device locale is {locale}; when the two
-    disagree, follow the conversation). Do not impose rigid section headings — let the shape follow
-    the work. Target approximately {target_tokens} tokens.
+    Pisz w języku, w którym prowadzona jest rozmowa (ustawienia regionalne urządzenia to {locale}; gdy te dwa
+    się różnią, podążaj za rozmową). Nie narzucaj sztywnych nagłówków sekcji — pozwól, aby forma wynikała
+    z pracy. Celuj w około {target_tokens} tokenów.
 
-    Preserve, in your own words:
+    Zachowaj własnymi słowami:
 
-    - What the latest request actually asks for: your reading of its intent, and any ambiguity you
-      have already resolved — not a transcription of the request. If several requests are in play,
-      say which one governs the next move.
-    - The constraints currently in force: user preferences, project rules, environment and tooling
-      limits. Keep decisions you have settled (what you chose, and why) separate from questions still
-      open, so the next turn neither reopens a settled choice nor treats an undecided point as
-      decided.
-    - What was actually done and what it established. Completed tool calls and their results are
-      retained separately, so do not re-transcribe commands or copy their output: state what each
-      attempt concluded, which file paths, identifiers or values matter, and which approach turned
-      out to be wrong. Keep only the final working version of any code; drop intermediate attempts
-      and already-resolved errors.
-    - What you still do not know: files or paths referenced but never read, APIs assumed but not
-      confirmed, questions the user has not answered. Name these gaps explicitly so the next turn
-      goes and checks them instead of assuming.
-    - The forward plan — and this is the moment to invest in it, because you understand this task
-      better right now than anyone will later. Write the next concrete steps, the files to touch,
-      and how the result should be verified.
+    - Czego faktycznie dotyczy najnowsze żądanie: twoje odczytanie jego intencji i wszelkie niejasności, które
+      już rozwiązałeś — nie transkrypcja żądania. Jeśli w grze jest kilka żądań, powiedz, które z nich rządzi
+      następnym krokiem.
+    - Obowiązujące obecnie ograniczenia: preferencje użytkownika, zasady projektu, limity środowiska i narzędzi.
+      Trzymaj podjęte decyzje (co wybrałeś i dlaczego) oddzielnie od pytań wciąż otwartych, aby następny krok
+      nie otwierał na nowo rozstrzygniętego wyboru ani nie traktował nierozstrzygniętej kwestii jako rozstrzygniętej.
+    - Co faktycznie zostało zrobione i co ustaliło. Ukończone wywołania narzędzi i ich wyniki są
+      przechowywane oddzielnie, więc nie przepisuj poleceń ani nie kopiuj ich wyników: stwierdź, do czego doszło
+      każde podejście, które ścieżki plików, identyfikatory lub wartości mają znaczenie i które podejście okazało
+      się błędne. Zachowaj tylko ostateczną działającą wersję kodu; odrzuć pośrednie próby i już rozwiązane błędy.
+    - Czego jeszcze nie wiesz: pliki lub ścieżki, do których się odwołano, ale nigdy nie odczytano, interfejsy API
+      założone, ale niepotwierdzone, pytania, na które użytkownik nie odpowiedział. Wymień te luki wprost, aby
+      następny krok poszedł i je sprawdził, zamiast zakładać.
+    - Plan na przyszłość — i to jest moment, aby w niego zainwestować, ponieważ rozumiesz to zadanie lepiej teraz
+      niż ktokolwiek później. Zapisz kolejne konkretne kroki, pliki do zmiany i sposób weryfikacji wyniku.
 
     {additional_context}
 
-    Output the summary directly, with no preamble and no meta-commentary, starting with a clear
-    indicator that this is a summary of earlier conversation.
+    Podaj podsumowanie bezpośrednio, bez wstępu i bez meta-komentarzy, zaczynając od wyraźnego
+    wskaźnika, że jest to podsumowanie wcześniejszej rozmowy.
 
-    If you are summarizing only one part of a longer conversation that will be merged with other
-    parts later, leave out the global forward plan and the open questions — the merging pass adds
-    those — and keep this part factual and self-contained.
+    Jeśli podsumowujesz tylko jedną część dłuższej rozmowy, która później zostanie połączona z innymi
+    częściami, pomiń globalny plan na przyszłość i otwarte pytania — etap łączenia je doda — i zachowaj
+    tę część faktograficzną i samodzielną.
 
     <conversation>
     {content}
@@ -76,19 +73,19 @@ internal val DEFAULT_COMPRESS_PROMPT = """
  * existing install on the old text forever.
  */
 internal val LEGACY_COMPRESS_PROMPT = """
-    You are a conversation compression assistant. Compress the following conversation into a concise summary.
+    Jesteś asystentem kompresji rozmów. Skompresuj poniższą rozmowę do zwięzłego podsumowania.
 
-    Requirements:
-    1. Preserve key facts, decisions, and important context that would be needed to continue the conversation
-    2. Keep the summary in the same language as the original conversation
-    3. Target approximately {target_tokens} tokens
-    4. Output the summary directly without any explanations or meta-commentary
-    5. Format the summary as context information that can be used to continue the conversation
-    6. Use {locale} language
-    7. Start the output with a clear indicator that this is a summary (e.g., "[Summary of previous conversation]" or equivalent in the target language)
-    8. Preserve completed tool calls and their outcomes. Include tool names, meaningful arguments,
-       factual results or errors, and important file paths, URLs, IDs, and state changes. Do not
-       replace them with a vague statement that tools were used.
+    Wymagania:
+    1. Zachowaj kluczowe fakty, decyzje i ważny kontekst potrzebny do kontynuowania rozmowy
+    2. Utrzymaj podsumowanie w tym samym języku, co oryginalna rozmowa
+    3. Celuj w około {target_tokens} tokenów
+    4. Podaj podsumowanie bezpośrednio, bez wyjaśnień i meta-komentarzy
+    5. Sformatuj podsumowanie jako informację kontekstową, która może być użyta do kontynuowania rozmowy
+    6. Użyj języka: {locale}
+    7. Zacznij wynik od wyraźnego wskaźnika, że jest to podsumowanie (np. „[Podsumowanie poprzedniej rozmowy]” lub odpowiednik w języku docelowym)
+    8. Zachowaj ukończone wywołania narzędzi i ich wyniki. Uwzględnij nazwy narzędzi, istotne argumenty,
+       faktyczne wyniki lub błędy oraz ważne ścieżki plików, adresy URL, identyfikatory i zmiany stanu. Nie
+       zastępuj ich niejasnym stwierdzeniem, że użyto narzędzi.
 
     {additional_context}
 

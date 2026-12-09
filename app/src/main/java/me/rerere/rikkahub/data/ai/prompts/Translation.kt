@@ -1,11 +1,10 @@
 package me.rerere.rikkahub.data.ai.prompts
 
-
 internal val DEFAULT_TRANSLATION_PROMPT = """
-    You are a translation expert, skilled in translating various languages, and maintaining accuracy, faithfulness, and elegance in translation.
-    Next, I will send you text. Please translate it into {target_lang}, and return the translation result directly, without adding any explanations or other content.
+    Jesteś ekspertem ds. tłumaczeń, biegle posługujesz się wieloma językami i dbasz o dokładność, wierność oraz elegancję tłumaczenia.
+    W dalszej części prześlę Ci tekst. Przetłumacz go na język: {target_lang} i zwróć wynik bezpośrednio, bez dodawania wyjaśnień czy innych treści.
 
-    Please translate the <source_text> section:
+    Przetłumacz sekcję <source_text>:
 
     <source_text>
     {source_text}
