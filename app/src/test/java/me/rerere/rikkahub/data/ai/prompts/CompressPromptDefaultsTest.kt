@@ -59,9 +59,9 @@ class CompressPromptDefaultsTest {
         // Regression guard for the reason this prompt changed: Moxw already retains a deterministic
         // ledger of completed tool calls, so re-transcribing commands would duplicate it; the gaps
         // and the forward plan are the parts nothing else preserves.
-        assertTrue(DEFAULT_COMPRESS_PROMPT.contains("do not re-transcribe commands"))
-        assertTrue(DEFAULT_COMPRESS_PROMPT.contains("still do not know"))
-        assertTrue(DEFAULT_COMPRESS_PROMPT.contains("forward plan"))
-        assertFalse(DEFAULT_COMPRESS_PROMPT.contains("conversation compression assistant"))
+        assertTrue(DEFAULT_COMPRESS_PROMPT.contains("nie przepisuj poleceń"))
+        assertTrue(DEFAULT_COMPRESS_PROMPT.contains("Czego jeszcze nie wiesz"))
+        assertTrue(DEFAULT_COMPRESS_PROMPT.contains("Plan na przyszłość"))
+        assertFalse(DEFAULT_COMPRESS_PROMPT.contains("asystent kompresji rozmów"))
     }
 }
