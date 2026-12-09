@@ -26,7 +26,7 @@ class WorkflowTemplatesTest {
     @Test
     fun `every template has the six sections the editor and launcher expect`() {
         WorkflowTemplates.ALL.forEach { template ->
-            listOf("## 目标", "## 输入", "## 步骤", "## 产出", "## 验收", "## 注意事项")
+            listOf("## Cel", "## Dane wejściowe", "## Kroki", "## Rezultaty", "## Akceptacja", "## Uwagi")
                 .forEach { section ->
                     assertTrue(
                         "${template.id} is missing $section",
@@ -42,7 +42,7 @@ class WorkflowTemplatesTest {
     fun `find resolves id, name and a trailing md suffix`() {
         assertNotNull(WorkflowTemplates.find("coding"))
         assertNotNull(WorkflowTemplates.find("coding.md"))
-        assertNotNull(WorkflowTemplates.find("编程实现"))
+        assertNotNull(WorkflowTemplates.find("Implementacja kodu"))
         assertEquals(null, WorkflowTemplates.find("no-such-workflow"))
     }
 }
