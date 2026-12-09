@@ -54,10 +54,10 @@ val DEFAULT_PROVIDERS = listOf(
             )
         ),
         description = {
-            Text("Official Moxw gateway. Sign in once and the key, models and balance are handled for you - no API key to paste.")
+            Text("Oficjalna bramka Moxw. Zaloguj się raz, a klucz, modele i saldo zostaną obsłużone automatycznie — bez wklejania klucza API.")
         },
         shortDescription = {
-            Text("Sign in - no API key")
+            Text("Zaloguj się — bez klucza API")
         },
     ),
     ProviderSetting.AICore(
@@ -73,10 +73,10 @@ val DEFAULT_PROVIDERS = listOf(
         enabled = false,
         builtIn = true,
         description = {
-            Text("Runs Gemini Nano on-device through Android AICore. Off by default — flip the switch to enable. Requires AICore beta on a supported Pixel device.")
+            Text("Uruchamia Gemini Nano na urządzeniu przez Android AICore. Domyślnie wyłączone — przełącz, aby włączyć. Wymaga AICore beta na obsługiwanym urządzeniu Pixel.")
         },
         shortDescription = {
-            Text("On-device — no API key, no network")
+            Text("Na urządzeniu — bez klucza API, bez sieci")
         },
     ),
     ProviderSetting.LiteRtLocal(
@@ -90,10 +90,10 @@ val DEFAULT_PROVIDERS = listOf(
         enabled = false,
         builtIn = true,
         description = {
-            Text("Runs .litertlm models on-device via LiteRT-LM. Pick a curated model from Settings → Local · LiteRT (Google AI Edge Gallery's allowlist) — no API key, no network at inference.")
+            Text("Uruchamia modele .litertlm na urządzeniu przez LiteRT-LM. Wybierz model z Ustawienia → Lokalny · LiteRT (lista dozwolonych z Google AI Edge Gallery) — bez klucza API, bez sieci podczas wnioskowania.")
         },
         shortDescription = {
-            Text("On-device — LiteRT-LM")
+            Text("Na urządzeniu — LiteRT-LM")
         },
     ),
     ProviderSetting.LlamaCppLocal(
@@ -103,10 +103,10 @@ val DEFAULT_PROVIDERS = listOf(
         enabled = false,
         builtIn = true,
         description = {
-            Text("Runs GGUF models on-device via llama.cpp. No API key, no network at inference.")
+            Text("Uruchamia modele GGUF na urządzeniu przez llama.cpp. Bez klucza API, bez sieci podczas wnioskowania.")
         },
         shortDescription = {
-            Text("On-device - llama.cpp")
+            Text("Na urządzeniu — llama.cpp")
         },
     ),
     // All built-in providers ship DISABLED by default. New installs start with zero
@@ -117,7 +117,7 @@ val DEFAULT_PROVIDERS = listOf(
     // not enabled (same pattern as the AICore default-off comment above).
     ProviderSetting.OpenAI(
         id = Uuid.parse("a8d2d463-e8c0-41f2-b89e-f5eb8e716cce"),
-        name = "RikkaHub",
+        name = "Moxw Cloud",
         baseUrl = "https://api.rikka-ai.com/v1",
         apiKey = "",
         enabled = false,
@@ -174,7 +174,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("56a94d29-c88b-41c5-8e09-38a7612d6cf8"),
-        name = "硅基流动",
+        name = "SiliconFlow",
         baseUrl = "https://api.siliconflow.cn/v1",
         apiKey = "",
         enabled = false,
@@ -203,7 +203,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("d6c4d8c6-3f62-4ca9-a6f3-7ade6b15ecc3"),
-        name = "月之暗面",
+        name = "Moonshot AI",
         baseUrl = "https://api.moonshot.cn/v1",
         apiKey = "",
         enabled = true,
@@ -242,7 +242,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("f76cae46-069a-4334-ab8e-224e4979e58c"),
-        name = "阿里云百炼",
+        name = "Alibaba Cloud",
         baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1",
         apiKey = "",
         enabled = false,
@@ -250,7 +250,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("3dfd6f9b-f9d9-417f-80c1-ff8d77184191"),
-        name = "火山引擎",
+        name = "Volcengine",
         baseUrl = "https://ark.cn-beijing.volces.com/api/v3",
         apiKey = "",
         enabled = false,
@@ -258,7 +258,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("3bc40dc1-b11a-46fa-863b-6306971223be"),
-        name = "智谱AI开放平台",
+        name = "Zhipu AI",
         baseUrl = "https://open.bigmodel.cn/api/paas/v4",
         apiKey = "",
         enabled = false,
@@ -266,7 +266,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("f4f8870e-82d3-495b-9b64-d58e508b3b2c"),
-        name = "阶跃星辰",
+        name = "StepFun",
         baseUrl = "https://api.stepfun.com/v1",
         apiKey = "",
         enabled = false,
@@ -294,7 +294,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("ef5d149b-8e34-404b-818c-6ec242e5c3c5"),
-        name = "腾讯Hunyuan",
+        name = "Tencent Hunyuan",
         baseUrl = "https://api.hunyuan.cloud.tencent.com/v1",
         apiKey = "",
         enabled = false,
