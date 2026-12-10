@@ -1277,7 +1277,7 @@ private fun VolcengineTTSConfiguration(
 
     FormItem(
         label = { Text("API Key") },
-        description = { Text("请填写豆包语音控制台的 API Key，不是火山方舟控制台的 API Key。") }
+        description = { Text("Wpisz klucz API z konsoli Doubao Voice, a nie z konsoli Volcano Ark.") }
     ) {
         OutlinedTextField(
             value = setting.apiKey,

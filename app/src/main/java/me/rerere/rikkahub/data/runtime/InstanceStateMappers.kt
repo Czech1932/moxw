@@ -40,7 +40,7 @@ object InstanceStateMappers {
 
         ShizukuStatus.PERMISSION_DENIED -> InstanceState.NeedsSetup(
             step = SetupStep.GRANT_PERMISSION,
-            why = "Shizuku 服务在运行，但本应用还没有获得授权。",
+            why = "Usługa Shizuku działa, ale ta aplikacja nie ma jeszcze uprawnień.",
         )
 
         ShizukuStatus.READY -> InstanceState.Ready
@@ -62,7 +62,7 @@ object InstanceStateMappers {
 
         WorkspaceShellStatus.DISABLED -> InstanceState.NeedsSetup(
             step = SetupStep.INSTALL_ROOTFS,
-            why = "这个工作区还没有安装 Linux 环境（只有文件区可用）。",
+            why = "Ten obszar roboczy nie ma jeszcze środowiska Linux (dostępny jest tylko obszar plików).",
         )
 
         WorkspaceShellStatus.INSTALLING -> InstanceState.Busy(
@@ -102,7 +102,7 @@ object InstanceStateMappers {
 
         TermuxProbeResult.NO_PERMISSION -> InstanceState.NeedsSetup(
             step = SetupStep.GRANT_PERMISSION,
-            why = "Termux 已安装，但本应用没有 RUN_COMMAND 权限。",
+            why = "Termux wymaga uprawnień RUN_COMMAND.",
         )
 
         TermuxProbeResult.ALLOW_EXTERNAL_APPS_MISSING -> InstanceState.NeedsSetup(
@@ -148,8 +148,8 @@ object InstanceStateMappers {
     fun appHost(capabilities: Set<Capability>): InstanceState =
         if (capabilities.isEmpty()) {
             InstanceState.Unavailable(
-                why = "还没有任何设备能力可用。",
-                recovery = "在设置 → 权限里授予存储；需要界面自动化再开无障碍服务。",
+                why = "Brak dostępnych funkcji urządzenia.",
+                recovery = "Przyznaj uprawnienia do pamięci w Ustawienia → Uprawnienia; włącz usługę ułatwień dostępu dla automatyzacji.",
             )
         } else {
             InstanceState.Ready
@@ -169,8 +169,8 @@ object InstanceStateMappers {
     /** App 宿主的一行能力摘要，例如「无障碍已开 · 存储可读写」。 */
     fun appHostSubtitle(capabilities: Set<Capability>): String {
         val parts = buildList {
-            add(if (Capability.DEVICE_UI in capabilities) "无障碍已开" else "无障碍未开")
-            add(if (Capability.FILE_WRITE in capabilities) "存储可读写" else "存储未授权")
+            add(if (Capability.DEVICE_UI in capabilities) "Dostęp do UI włączony" else "Dostęp do UI wyłączony")
+            add(if (Capability.FILE_WRITE in capabilities) "Pamięć do odczytu/zapisu" else "Brak dostępu do pamięci")
         }
         return parts.joinToString(" · ")
     }

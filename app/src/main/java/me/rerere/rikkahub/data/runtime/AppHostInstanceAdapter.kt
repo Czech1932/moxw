@@ -47,12 +47,12 @@ class AppHostInstanceAdapter(
         listOf(
             InstanceAction(
                 id = ACTION_OPEN_PERMISSIONS,
-                label = "打开权限设置",
+                label = "Otwórz ustawienia uprawnień",
                 step = SetupStep.GRANT_PERMISSION,
             ),
             InstanceAction(
                 id = ACTION_OPEN_ACCESSIBILITY,
-                label = "打开无障碍设置",
+                label = "Otwórz ułatwienia dostępu",
                 step = SetupStep.ENABLE_FEATURE,
             ),
         )
@@ -79,7 +79,7 @@ class AppHostInstanceAdapter(
         return listOf(
             RuntimeInstance(
                 id = InstanceId.local(InstanceKind.APP_HOST),
-                displayName = "App 宿主",
+                displayName = "Host aplikacji",
                 subtitle = "${InstanceStateMappers.appHostSubtitle(capabilities)} · uid ${Process.myUid()}",
                 state = InstanceStateMappers.appHost(capabilities),
                 capabilities = capabilities,

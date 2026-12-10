@@ -118,7 +118,7 @@ class WorkspaceInstanceAdapter(
             emptySet()
         }
         val binding = buildString {
-            append(if (boundAssistants > 0) "被 $boundAssistants 个助手绑定" else "未绑定助手")
+            append(if (boundAssistants > 0) "Powiązany z $boundAssistants asystentami" else "Brak powiązanych asystentów")
             if (wildcardAssistants > 0) append(" · $wildcardAssistants 个助手可用全部")
         }
         return RuntimeInstance(

@@ -61,7 +61,7 @@ class ShizukuInstanceAdapter(
             )
 
             SetupStep.GRANT_PERMISSION -> listOf(
-                InstanceAction(ACTION_REQUEST_PERMISSION, "申请 Shizuku 授权", SetupStep.GRANT_PERMISSION),
+                InstanceAction(ACTION_REQUEST_PERMISSION, "Nadaj uprawnienia Shizuku", SetupStep.GRANT_PERMISSION),
             )
 
             else -> emptyList()

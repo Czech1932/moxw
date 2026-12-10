@@ -151,7 +151,7 @@ class ConversationIndexCoordinator(
         if (embeddings.ensureLoaded() == null) {
             _status.value = Status(
                 running = false,
-                lastError = "no embedding model is installed",
+                lastError = "brak zainstalowanego modelu osadzania",
                 lastRunAtMs = System.currentTimeMillis(),
             )
             return null

@@ -23,7 +23,7 @@ object BrowserSearchEngines {
     val DUCKDUCKGO = BrowserSearchEngine("duckduckgo", "DuckDuckGo", "https://duckduckgo.com/?q=%s")
     val GOOGLE = BrowserSearchEngine("google", "Google", "https://www.google.com/search?q=%s")
     val BING = BrowserSearchEngine("bing", "Bing", "https://www.bing.com/search?q=%s")
-    val BAIDU = BrowserSearchEngine("baidu", "百度", "https://www.baidu.com/s?wd=%s")
+    val BAIDU = BrowserSearchEngine("baidu", "Baidu", "https://www.baidu.com/s?wd=%s")
 
     val ALL = listOf(DUCKDUCKGO, GOOGLE, BING, BAIDU)
 

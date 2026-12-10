@@ -66,7 +66,7 @@ class TermuxInstanceAdapter(
             )
 
             step == SetupStep.GRANT_PERMISSION -> listOf(
-                InstanceAction(ACTION_OPEN_TERMUX, "打开 Termux 授权", SetupStep.GRANT_PERMISSION),
+                InstanceAction(ACTION_OPEN_TERMUX, "Nadaj uprawnienia", SetupStep.GRANT_PERMISSION),
             )
 
             step == SetupStep.ENABLE_FEATURE -> listOf(

@@ -1357,7 +1357,7 @@ class DoctorChecks(
                     detail = when {
                         status != ShizukuStatus.NOT_INSTALLED ->
                             context.getString(R.string.doctor_detail_shizuku_present)
-                        needers.isEmpty() -> "Not installed. Not required by any enabled tool."
+                        needers.isEmpty() -> "Niezainstalowane. Niewymagane przez żadne włączone narzędzie."
                         else -> context.getString(R.string.doctor_detail_shizuku_not_installed_needed, needers.joinToString(", ") { it.shortName(context) })
                     },
                     severity = when {
@@ -1376,7 +1376,7 @@ class DoctorChecks(
                     detail = when (status) {
                         ShizukuStatus.NOT_INSTALLED -> context.getString(R.string.doctor_detail_shizuku_cant_check)
                         ShizukuStatus.NOT_RUNNING ->
-                            if (needers.isEmpty()) "Binder not alive. Not required by any enabled tool."
+                            if (needers.isEmpty()) "Binder nieaktywny. Niewymagane przez żadne włączone narzędzie."
                             else context.getString(R.string.doctor_detail_shizuku_binder_not_alive, needers.joinToString(", ") { it.shortName(context) })
                         else -> context.getString(R.string.doctor_detail_shizuku_binder_alive)
                     },
@@ -1397,7 +1397,7 @@ class DoctorChecks(
                         ShizukuStatus.NOT_INSTALLED, ShizukuStatus.NOT_RUNNING ->
                             context.getString(R.string.doctor_detail_shizuku_not_applicable)
                         ShizukuStatus.PERMISSION_DENIED ->
-                            if (needers.isEmpty()) "Not granted. Not required by any enabled tool."
+                            if (needers.isEmpty()) "Nieprzyznane. Niewymagane przez żadne włączone narzędzie."
                             else context.getString(R.string.doctor_detail_shizuku_not_granted_needed, needers.joinToString(", ") { it.shortName(context) })
                         ShizukuStatus.READY -> context.getString(R.string.doctor_detail_shizuku_granted)
                     },
@@ -1651,7 +1651,7 @@ class DoctorChecks(
             val settings = settingsStore.settingsFlow.first()
             val count = database.conversationCompactionDao().countAll()
             val thresholdDesc = when (settings.autoCompactionThresholdMode) {
-                AutoCompactionThresholdMode.PERCENT -> "${settings.autoCompactionThresholdPercent}% of context"
+                AutoCompactionThresholdMode.PERCENT -> "${settings.autoCompactionThresholdPercent}% kontekstu"
                 AutoCompactionThresholdMode.TOKENS -> "${settings.autoCompactionThresholdTokensK}k tokens"
             }
             add(
@@ -1715,9 +1715,9 @@ class DoctorChecks(
                 label = context.getString(R.string.doctor_check_browser_profile),
                 detail = when {
                     ok && browserNeeded -> "${profileDir.absolutePath} exists and is writable — cookies persist."
-                    ok -> "${profileDir.absolutePath} exists. Not required by any enabled tool."
+                    ok -> "${profileDir.absolutePath} istnieje. Niewymagane przez żadne włączone narzędzie."
                     !exists && browserNeeded -> context.getString(R.string.doctor_detail_browser_not_exist)
-                    !exists -> "Directory does not exist. Not required by any enabled tool."
+                    !exists -> "Katalog nie istnieje. Niewymagane przez żadne włączone narzędzie."
                     !writable && browserNeeded -> context.getString(R.string.doctor_detail_browser_not_writable)
                     else -> context.getString(R.string.doctor_detail_browser_not_writable_generic)
                 },
@@ -1750,9 +1750,9 @@ class DoctorChecks(
             val snapshot = runCatching { prefs.snapshotBlocking() }.getOrDefault(BrowserToolDefaults.DEFAULT_ENABLED)
             val onWriteTools = BrowserToolDefaults.WRITE_TOOLS.filter { snapshot[it] == true }
             val detail = if (onWriteTools.isEmpty())
-                "Live count of side-effecting browser tools enabled: 0. None of the write tools are switched on."
+                "Bieżąca liczba włączonych narzędzi przeglądarki z efektami ubocznymi: 0. Żadne z narzędzi zapisu nie jest włączone."
             else
-                "Live count of side-effecting browser tools enabled: ${onWriteTools.size} (${onWriteTools.joinToString(", ") { it.removePrefix("browser_") }})."
+                "Bieżąca liczba włączonych narzędzi przeglądarki z efektami ubocznymi: ${onWriteTools.size} (${onWriteTools.joinToString(", ") { it.removePrefix("browser_") }})."
             add(
                 DoctorCheck(
                     id = "browser.write_tools_status",
@@ -1824,7 +1824,7 @@ class DoctorChecks(
             category = DoctorCategory.Diagnostics,
             label = context.getString(R.string.doctor_check_enabled_tools),
             detail = if (enabled.isEmpty()) "No local tools enabled — agentic features won't work."
-            else "${enabled.size} tool group(s) enabled.",
+            else "Włączono grup narzędzi: ${enabled.size}.",
             severity = if (enabled.isEmpty()) Severity.WARN else Severity.INFO,
         ),
     )

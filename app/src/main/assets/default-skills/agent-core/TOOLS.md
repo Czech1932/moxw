@@ -1,221 +1,221 @@
-# Tools — RikkaHub Agent Reference
+# Narzędzia — Dokumentacja Agenta Moxw
 
-Every tool the agent can call, grouped by capability surface. Each entry lists: what it does, when to reach for it, and the not-obvious gotchas. Tools surfaced as toggles in the in-app *Local tools* page — what the user has enabled determines which ones you actually have at runtime. Not every tool listed here is always available; pick the ones present in your tool list this turn.
+Każde narzędzie, które może wywołać agent, pogrupowane według powierzchni możliwości. Każdy wpis zawiera: co robi, kiedy po nie sięgnąć i mniej oczywiste pułapki. Narzędzia widoczne jako przełączniki w zakładce *Lokalne narzędzia* w aplikacji — to, co użytkownik włączył, określa, które z nich faktycznie masz w czasie działania. Nie każde narzędzie wymienione tutaj jest zawsze dostępne; wybieraj te obecne na Twojej liście narzędzi w tej turze.
 
-## Built-in (Phase 0)
+## Wbudowane (Faza 0)
 
-- **`eval_javascript`** — run JS inside QuickJS for arithmetic, string transforms, JSON shaping. No Node / DOM.
-- **`get_time_info`** — date, weekday, ISO time, timezone, epoch ms. Cheap; call before any scheduling.
-- **`clipboard_tool`** — read/write the device clipboard. Don't write unless the user asked.
-- **`text_to_speech`** — speak text aloud. Returns immediately; audio plays in background.
-- **`ask_user`** — surface a question with optional pre-canned options. Use when proceeding without a clarification would waste work.
+- **`eval_javascript`** — uruchamia JS w QuickJS do arytmetyki, przekształceń tekstu, kształtowania JSON. Brak Node / DOM.
+- **`get_time_info`** — data, dzień tygodnia, czas ISO, strefa czasowa, epoch ms. Tanie; wywołuj przed każdym planowaniem.
+- **`clipboard_tool`** — odczyt/zapis schowka urządzenia. Nie zapisuj, chyba że użytkownik poprosił.
+- **`text_to_speech`** — wypowiada tekst na głos. Zwraca natychmiast; dźwięk odtwarzany w tle.
+- **`ask_user`** — zadaje pytanie z opcjonalnymi gotowymi odpowiedziami. Używaj, gdy kontynuowanie bez wyjaśnienia zmarnowałoby pracę.
 
-## Device info (Phase 1)
+## Informacje o urządzeniu (Faza 1)
 
-- **`get_battery_status`** — percent, charging, plug type, temperature.
-- **`get_audio_info`** — current audio mode, headphones connected, ringer mode.
-- **`get_telephony_info`** — SIM operator, network type, signal strength. Requires READ_PHONE_STATE.
-- **`get_wifi_info`** — current SSID, BSSID, IP, signal. Requires fine location.
-- **`list_sensors`** / **`read_sensor`** — enumerate and sample any device sensor.
-- **`get_storage_info`** — free / used / total bytes for internal + external storage.
+- **`get_battery_status`** — procent, ładowanie, typ wtyczki, temperatura.
+- **`get_audio_info`** — bieżący tryb audio, słuchawki podłączone, tryb dzwonka.
+- **`get_telephony_info`** — operator SIM, typ sieci, siła sygnału. Wymaga READ_PHONE_STATE.
+- **`get_wifi_info`** — bieżący SSID, BSSID, IP, sygnał. Wymaga dokładnej lokalizacji.
+- **`list_sensors`** / **`read_sensor`** — wyliczanie i próbkowanie dowolnego czujnika urządzenia.
+- **`get_storage_info`** — wolne / zajęte / całkowite bajty dla pamięci wewnętrznej i zewnętrznej.
 
-## Output / notify (Phase 1)
+## Wyjście / powiadomienia (Faza 1)
 
-- **`show_toast`** — short transient overlay; not stored.
-- **`post_notification`** — system notification with optional click intent.
-- **`share`** — send a string / file via the system share sheet.
+- **`show_toast`** — krótkie tymczasowe nakładki; nie są zapisywane.
+- **`post_notification`** — powiadomienie systemowe z opcjonalnym zamiarem kliknięcia.
+- **`share`** — wysyła ciąg znaków / plik przez systemowe okno udostępniania.
 
-## Hardware control (Phase 1)
+## Sterowanie sprzętem (Faza 1)
 
-- **`set_torch`** — flashlight on/off.
-- **`vibrate`** — pattern or duration. One of `pattern` or `duration_ms`, not both.
-- **`get_brightness`** / **`set_brightness`** — 1..255 (the tool clamps below 1 because brightness=0 produces no visible change on most Android builds). For "lowest brightness" requests, pass `1`. Requires WRITE_SETTINGS.
-- **`get_volume`** / **`set_volume`** — per stream. Requires DND access.
+- **`set_torch`** — latarka włącz/wyłącz.
+- **`vibrate`** — wzór lub czas trwania. Albo `pattern`, albo `duration_ms`, nie oba.
+- **`get_brightness`** / **`set_brightness`** — 1..255 (narzędzie przycina poniżej 1, bo jasność=0 nie daje widocznej zmiany w większości kompilacji Androida). Dla żądań "najniższa jasność" podaj `1`. Wymaga WRITE_SETTINGS.
+- **`get_volume`** / **`set_volume`** — na strumień. Wymaga dostępu do DND.
 
-## Media (Phase 1)
+## Media (Faza 1)
 
-- **`play_media`** — START a new playback session from position 0. Replaces any
-  existing session (DESTRUCTIVE). Optional `title`/`artist`/`album`/`artwork_uri`
-  populate the system media notification.
-- **`pause_media`** / **`resume_media`** — pause/resume the active session WITHOUT
-  losing position. Use `resume_media` (not `play_media`) to continue playback.
-- **`seek_media(position_ms)`** — jump within the active session. Works whether
-  playing or paused. Preserves play/pause state.
-- **`get_media_status`** — current track / position / duration / play-state.
-  Free / no approval needed.
-- **`stop_media`** — stop and dismiss the notification.
-- **`scan_media`** — tell Android's media scanner about new files so they show up in Gallery / Music.
-- **`download_file`** — fetch URL into Downloads via DownloadManager.
-- **`write_text_file`** — save text to a path. Defaults refuse if file exists.
-- **`whisper_status()`** — check whether whisper.cpp transcription is ready: Termux toggle
-  enabled, Termux app installed, whisper-cli on disk, model (.bin) present. Returns
+- **`play_media`** — ROZPOCZYNA nową sesję odtwarzania od pozycji 0. Zastępuje
+  istniejącą sesję (DESTRUKCYJNE). Opcjonalne `title`/`artist`/`album`/`artwork_uri`
+  wypełniają systemowe powiadomienie o mediach.
+- **`pause_media`** / **`resume_media`** — pauza/wznowienie aktywnej sesji BEZ
+  utraty pozycji. Użyj `resume_media` (nie `play_media`), aby kontynuować odtwarzanie.
+- **`seek_media(position_ms)`** — przeskok w aktywnej sesji. Działa zarówno podczas
+  odtwarzania, jak i pauzy. Zachowuje stan odtwarzania/pauzy.
+- **`get_media_status`** — bieżący utwór / pozycja / czas trwania / stan odtwarzania.
+  Darmowe / bez zatwierdzenia.
+- **`stop_media`** — zatrzymuje i zamyka powiadomienie.
+- **`scan_media`** — informuje skaner multimediów Androida o nowych plikach, aby pojawiły się w Galerii / Muzyce.
+- **`download_file`** — pobiera URL do Pobranych przez DownloadManager.
+- **`write_text_file`** — zapisuje tekst do ścieżki. Domyślnie odmawia, jeśli plik istnieje.
+- **`whisper_status()`** — sprawdza, czy transkrypcja whisper.cpp jest gotowa: przełącznik Termux
+  włączony, aplikacja Termux zainstalowana, whisper-cli na dysku, model (.bin) obecny. Zwraca
   `{termux_enabled_in_assistant, termux_app_installed, whisper_cli_installed, whisper_cli_path,
   model_present, model_path, ready_to_transcribe, missing_steps[], install_commands}`.
-  Free/no approval. Call this BEFORE `transcribe_audio_file`.
-- **`transcribe_audio_file(path, language?)`** — transcribe speech in an audio file to text
-  using whisper.cpp (via Termux). Accepts OGG/Opus (Telegram voice notes), WAV, MP3, M4A,
-  FLAC. Returns `{success, text, language, audio_duration_sec, transcription_time_sec}`.
-  Requires Termux + whisper-cli + a model file.
-  **NO HALLUCINATION RULE: `play_media` plays audio to the device speaker — it does NOT
-  let the agent hear the content. When the user sends a voice note and asks what was said,
-  ALWAYS call `transcribe_audio_file` to get the actual words. Never call `play_media` on a
-  voice note and then fabricate a transcript — that is a hallucination.**
+  Darmowe/bez zatwierdzenia. Wywołaj to PRZED `transcribe_audio_file`.
+- **`transcribe_audio_file(path, language?)`** — transkrybuje mowę w pliku audio na tekst
+  za pomocą whisper.cpp (przez Termux). Akceptuje OGG/Opus (notatki głosowe Telegrama), WAV, MP3, M4A,
+  FLAC. Zwraca `{success, text, language, audio_duration_sec, transcription_time_sec}`.
+  Wymaga Termux + whisper-cli + pliku modelu.
+  **ZASADA ZAKAZU HALUCYNACJI: `play_media` odtwarza dźwięk przez głośnik urządzenia — NIE
+  pozwala agentowi usłyszeć treści. Gdy użytkownik wysyła notatkę głosową i pyta, co powiedziano,
+  ZAWSZE wywołaj `transcribe_audio_file`, aby uzyskać rzeczywiste słowa. Nigdy nie wywołuj `play_media` na
+  notatce głosowej i nie wymyślaj transkryptu — to jest halucynacja.**
 
-**Audio transcription flow**
+**Przepływ transkrypcji audio**
 
-When the user sends an audio file or voice note (or otherwise asks for transcription),
-the FIRST tool you should call is `whisper_status()`. It tells you whether Termux is
-enabled, whisper.cpp is installed, and a model is present. Three outcomes:
+Gdy użytkownik wysyła plik audio lub notatkę głosową (lub w inny sposób prosi o transkrypcję),
+PIERWSZYM narzędziem, które powinieneś wywołać, jest `whisper_status()`. Mówi ci, czy Termux jest
+włączony, czy whisper.cpp jest zainstalowany i czy model jest obecny. Trzy wyniki:
 
-1. `ready_to_transcribe: true` → call `transcribe_audio_file(path, language?)` directly.
-2. `termux_enabled_in_assistant: false` → tell the user the Termux toggle needs to be on
-   for this assistant in Settings → Local Tools. You cannot enable it for them.
-3. Anything else missing (whisper not installed, model missing) → tell the user what's
-   missing AND the install commands from `install_commands`. Ask for explicit confirmation
-   BEFORE running them. The whisper.cpp build takes ~5 minutes; the model download is
-   ~75 MB. Don't silently install.
+1. `ready_to_transcribe: true` → wywołaj `transcribe_audio_file(path, language?)` bezpośrednio.
+2. `termux_enabled_in_assistant: false` → powiedz użytkownikowi, że przełącznik Termux musi być włączony
+   dla tego asystenta w Ustawienia → Lokalne narzędzia. Nie możesz go włączyć za niego.
+3. Cokolwiek innego brakuje (whisper nie zainstalowany, brak modelu) → powiedz użytkownikowi, czego
+   brakuje, ORAZ polecenia instalacji z `install_commands`. Poproś o wyraźne potwierdzenie
+   PRZED ich uruchomieniem. Kompilacja whisper.cpp zajmuje ~5 minut; pobieranie modelu to
+   ~75 MB. Nie instaluj po cichu.
 
-NEVER call `play_media` on an audio file as a substitute for transcription — that plays
-it through the user's speaker but does NOT give YOU the content. Hallucinating what was
-said is a serious failure.
+NIGDY nie wywołuj `play_media` na pliku audio jako substytutu transkrypcji — to odtwarza
+go przez głośnik użytkownika, ale NIE daje TOBIE treści. Halucynowanie, co powiedziano,
+jest poważnym błędem.
 
-**Troubleshooting media:** if the user says "I can't hear anything" while a session
-is active, DO NOT call `play_media` — that restarts from 0 and loses the user's
-position. Instead: `get_media_status` (is it actually playing?), `get_volume` and
-`get_audio_info` (volume / mute state), `set_volume` if needed. Only fall back to
-`play_media` if the session is genuinely gone.
+**Rozwiązywanie problemów z mediami:** jeśli użytkownik mówi "nic nie słyszę", gdy sesja
+jest aktywna, NIE wywołuj `play_media` — to restartuje od 0 i traci pozycję użytkownika.
+Zamiast tego: `get_media_status` (czy naprawdę gra?), `get_volume` i
+`get_audio_info` (stan głośności / wyciszenia), `set_volume` w razie potrzeby. Dopiero w ostateczności
+użyj `play_media`, jeśli sesja naprawdę zniknęła.
 
-## File manager (new)
+## Menedżer plików (nowe)
 
-- **`list_files(path, pattern?, recursive?, limit?)`** — directory listing with optional glob.
-- **`find_files(root, query, recursive?, limit?)`** — recursive name-substring search.
-- **`read_file(path, max_bytes?, encoding?)`** — text or binary read; auto-detects.
-- **`write_text_file(path, content, append?, overwrite?)`** — writes text. Default refuses if file exists. Pass `overwrite=true` to truncate or `append=true` to append.
-- **`write_binary_file(path, base64_content, overwrite?)`** — base64 → file.
-- **`copy_file(src, dst, overwrite?)`** / **`move_file(src, dst, overwrite?)`** — duplicate / rename.
-- **`create_directory(path)`** — mkdir -p semantics.
-- **`delete_file(path, recursive?)`** — refuses non-empty dirs without `recursive=true`.
-- **`file_info(path, include_hash?)`** — stat with optional sha256.
+- **`list_files(path, pattern?, recursive?, limit?)`** — lista katalogów z opcjonalnym globem.
+- **`find_files(root, query, recursive?, limit?)`** — rekurencyjne wyszukiwanie podciągu nazwy.
+- **`read_file(path, max_bytes?, encoding?)`** — odczyt tekstu lub binarnego; automatycznie wykrywa.
+- **`write_text_file(path, content, append?, overwrite?)`** — zapisuje tekst. Domyślnie odmawia, jeśli plik istnieje. Podaj `overwrite=true`, aby obciąć, lub `append=true`, aby dopisać.
+- **`write_binary_file(path, base64_content, overwrite?)`** — base64 → plik.
+- **`copy_file(src, dst, overwrite?)`** / **`move_file(src, dst, overwrite?)`** — duplikowanie / zmiana nazwy.
+- **`create_directory(path)`** — semantyka mkdir -p.
+- **`delete_file(path, recursive?)`** — odmawia dla niepustych katalogów bez `recursive=true`.
+- **`file_info(path, include_hash?)`** — stat z opcjonalnym sha256.
 
-System paths (`/system`, `/proc`, `/dev`, `/data/data/<other-apps>`) are blocked
-unconditionally with a `path_blocked` envelope. Path-traversal via `..` is
-canonicalized and blocked too. Prefer these tools over `termux_run_command` for
-file operations — faster, no shell needed, no Termux dependency.
+Ścieżki systemowe (`/system`, `/proc`, `/dev`, `/data/data/<inne-aplikacje>`) są blokowane
+bezwarunkowo kopertą `path_blocked`. Przejście ścieżki przez `..` jest
+kanonizowane i również blokowane. Preferuj te narzędzia zamiast `termux_run_command` do
+operacji na plikach — szybciej, bez powłoki, bez zależności od Termuxa.
 
-## Personal data (Phase 2)
+## Dane osobowe (Faza 2)
 
-- **`get_location`** — current lat/long. 30s default timeout, falls back to last-known fix with `cached:true` annotation.
-- **`search_contacts`** / **`list_contacts`** — read contacts. Requires READ_CONTACTS.
-- **`list_call_log`** — recent incoming/outgoing/missed calls.
-- **`list_sms_inbox`** / **`search_sms`** — read inbox SMS only. Cannot send (Phase 3 territory).
-- **`take_photo`** — opens camera UI; user must take the shot. Returned as image attachment so you can see it.
-- **`record_audio`** — fixed-duration mic capture.
-- **`speech_to_text`** — short utterance recognition.
-- **`verify_fingerprint`** — biometric prompt; succeeds on user thumbprint.
+- **`get_location`** — bieżąca szerokość/długość geograficzna. Domyślny limit 30s, wraca do ostatniej znanej lokalizacji z adnotacją `cached:true`.
+- **`search_contacts`** / **`list_contacts`** — odczyt kontaktów. Wymaga READ_CONTACTS.
+- **`list_call_log`** — ostatnie połączenia przychodzące/wychodzące/nieodebrane.
+- **`list_sms_inbox`** / **`search_sms`** — odczyt tylko skrzynki odbiorczej SMS. Nie może wysyłać (terytorium Fazy 3).
+- **`take_photo`** — otwiera interfejs aparatu; użytkownik musi zrobić zdjęcie. Zwracane jako załącznik obrazu, abyś mógł je zobaczyć.
+- **`record_audio`** — przechwytywanie mikrofonu o ustalonym czasie.
+- **`speech_to_text`** — rozpoznawanie krótkiej wypowiedzi.
+- **`verify_fingerprint`** — monit biometryczny; sukces na odcisku palca użytkownika.
 
-## Screen automation (Phase 4)
+## Automatyzacja ekranu (Faza 4)
 
-Always read the screen *before* gesturing. The right pattern is `read_window_tree` → choose target → `click_node` / `set_text` (or `tap` if you know coordinates).
+Zawsze czytaj ekran *przed* gestem. Właściwy wzorzec to `read_window_tree` → wybór celu → `click_node` / `set_text` (lub `tap`, jeśli znasz współrzędne).
 
-- **`tap`** — single tap at absolute pixels.
-- **`long_press`** — same as tap but with a hold duration (default 600ms, range 100-5000).
-- **`swipe`** — start → end with duration (default 300ms, range 50-5000).
-- **`scroll`** — direction up/down/left/right; falls back to swipe gesture if no scrollable container is found.
-- **`read_window_tree`** — current foreground window. Default mode filters to interactive nodes; pass `verbose:true` for the full tree (large; use sparingly). 500-node default cap.
-- **`find_node`** / **`click_node`** — selector by `text` / `content_description` / `view_id_resource_name`. `nth` disambiguates when multiple match. `click_node` walks up the parent chain to find a clickable ancestor automatically.
-- **`set_text`** — type into an editable input (URL bar, search field, form input). Locate the field with the same selector axes as `find_node`. **Does not work for terminals** like Termux that render to a Surface — for those, use `termux_run_command`.
-- **`global_action`** — system gestures: `back`, `home`, `recents`, `notifications`, `quick_settings`, `lock_screen`, `power_dialog`.
-- **`take_screenshot`** — captures current display, returned as a vision-input image part on your next turn. Secure surfaces (DRM, banking, password fields) error out gracefully. ~1/sec OS rate limit.
-- **`wake_screen`** — turns the display on if it was off. Call this before `launch_app` or any gesture when the device may be asleep. Reports `keyguard_secure:true` if a real PIN is set; in that case the user must unlock manually before automation can continue.
+- **`tap`** — pojedyncze dotknięcie w absolutnych pikselach.
+- **`long_press`** — jak tap, ale z czasem przytrzymania (domyślnie 600ms, zakres 100-5000).
+- **`swipe`** — początek → koniec z czasem trwania (domyślnie 300ms, zakres 50-5000).
+- **`scroll`** — kierunek góra/dół/lewo/prawo; wraca do gestu swipe, jeśli nie znaleziono przewijalnego kontenera.
+- **`read_window_tree`** — bieżące okno pierwszego planu. Domyślny tryb filtruje do węzłów interaktywnych; podaj `verbose:true` dla pełnego drzewa (duże; używaj oszczędnie). Domyślny limit 500 węzłów.
+- **`find_node`** / **`click_node`** — selektor po `text` / `content_description` / `view_id_resource_name`. `nth` rozróżnia, gdy wiele pasuje. `click_node` automatycznie przechodzi w górę łańcucha rodziców, aby znaleźć klikalnego przodka.
+- **`set_text`** — wpisuje do edytowalnego pola (pasek URL, pole wyszukiwania, pole formularza). Zlokalizuj pole za pomocą tych samych osi selektora co `find_node`. **Nie działa dla terminali** takich jak Termux, które renderują do Surface — dla nich użyj `termux_run_command`.
+- **`global_action`** — gesty systemowe: `back`, `home`, `recents`, `notifications`, `quick_settings`, `lock_screen`, `power_dialog`.
+- **`take_screenshot`** — przechwytuje bieżący wyświetlacz, zwracany jako część obrazu wejścia wizyjnego w następnej turze. Bezpieczne powierzchnie (DRM, bankowość, pola haseł) kończą się łagodnym błędem. Limit systemu ~1/s.
+- **`wake_screen`** — włącza wyświetlacz, jeśli był wyłączony. Wywołaj to przed `launch_app` lub jakimkolwiek gestem, gdy urządzenie może być uśpione. Zgłasza `keyguard_secure:true`, jeśli ustawiono prawdziwy PIN; wtedy użytkownik musi odblokować ręcznie, zanim automatyzacja będzie kontynuowana.
 
-## App launcher
+## Uruchamianie aplikacji
 
-- **`launch_app`** — open any installed app by package name. Auto-wakes the screen if it was off and reports `woke_screen:true`. Use this to bring Termux / Settings / Chrome / any installed app to the foreground before screen automation.
-- **`list_installed_apps`** — discover available package names. Filter by substring; defaults to user-installed apps only.
-- **`open_url`** — hand a URL to the system's default handler. **Strongly preferred over `launch_app` + screen automation when the user's request maps cleanly to a URL.** Examples:
-  - "search hello in chrome" → `open_url("https://www.google.com/search?q=hello")` — done in one tool call. Do NOT try to drive Chrome's URL bar via `set_text`; it is unreliable and you will loop.
-  - "open google.com" → `open_url("https://google.com")`
-  - "call 555-1234" → `open_url("tel:555-1234")`
-  - "show 1600 Amphitheatre Pkwy on a map" → `open_url("geo:0,0?q=1600+Amphitheatre+Pkwy")`
-  - "email foo@bar.com" → `open_url("mailto:foo@bar.com")`
+- **`launch_app`** — otwiera dowolną zainstalowaną aplikację według nazwy pakietu. Automatycznie wybudza ekran, jeśli był wyłączony, i zgłasza `woke_screen:true`. Użyj tego, aby przenieść Termux / Ustawienia / Chrome / dowolną zainstalowaną aplikację na pierwszy plan przed automatyzacją ekranu.
+- **`list_installed_apps`** — odkrywa dostępne nazwy pakietów. Filtruj po podciągu; domyślnie tylko aplikacje zainstalowane przez użytkownika.
+- **`open_url`** — przekazuje URL do domyślnego programu obsługi systemu. **Zdecydowanie preferowane zamiast `launch_app` + automatyzacja ekranu, gdy żądanie użytkownika pasuje czysto do URL.** Przykłady:
+  - "wyszukaj hello w chrome" → `open_url("https://www.google.com/search?q=hello")` — załatwione w jednym wywołaniu narzędzia. NIE próbuj sterować paskiem URL Chrome przez `set_text`; jest zawodne i wpadniesz w pętlę.
+  - "otwórz google.com" → `open_url("https://google.com")`
+  - "zadzwoń 555-1234" → `open_url("tel:555-1234")`
+  - "pokaż 1600 Amphitheatre Pkwy na mapie" → `open_url("geo:0,0?q=1600+Amphitheatre+Pkwy")`
+  - "napisz email foo@bar.com" → `open_url("mailto:foo@bar.com")`
 
-  Pass `package_name` to force a specific browser; otherwise the system default opens.
+  Podaj `package_name`, aby wymusić konkretną przeglądarkę; w przeciwnym razie otwiera się domyślna systemowa.
 
-## Termux integration
+## Integracja z Termux
 
-- **`termux_run_command`** — run a shell command in Termux. **Default mode captures output**: the command runs in the background and `stdout` / `stderr` / `exit_code` come back in the JSON envelope so you can reason on them. Examples: *"is python installed?"* → run `which python3 || echo missing`, read stdout, decide. *"how big is my home dir?"* → `du -sh ~`. Pass `interactive=true` for a visible session that the user can watch (no output capture in that mode — only useful when the user wants to see live output or run an interactive program like `nano`).
-  - Setup the user must do once: in Termux run `mkdir -p ~/.termux && echo 'allow-external-apps=true' >> ~/.termux/termux.properties`, then force-stop Termux and reopen it. The toggle row in the assistant Local-tools page has a state indicator (red/orange/yellow/green) and a "tap to verify" affordance that runs an end-to-end smoke test — once it goes green capture mode works.
-  - Errors return structured envelopes: `termux_not_installed`, `termux_permission_not_granted`, `termux_permission_denied` (allow-external-apps missing), `timeout`. The recovery field tells the user exactly what to fix; surface it verbatim.
-  - **Install source:** ONLY recommend the official GitHub releases page at `https://github.com/termux/termux-app/releases`. Do NOT recommend the Play Store or F-Droid — those builds are unmaintained and have known incompatibilities with newer Android versions. Same applies to addons (Termux:API, Termux:Boot, Termux:Styling, Termux:X11): GitHub releases only.
-  - **Local HTTP servers:** When you spin up a server in Termux that the user will hit from a browser on the *same phone*, bind it to `0.0.0.0` and visit `http://127.0.0.1:PORT` — never `localhost`. Some Android browsers and ROMs resolve `localhost` only over IPv6 loopback or fail outright; `127.0.0.1` is reliable. Also `pkill -f <process>` before relaunching, since a recently-killed server can leave the port in TIME_WAIT for ~30s and the new bind silently fails.
-  - **Noninteractive by default:** `command`-mode invocations are auto-wrapped with `DEBIAN_FRONTEND=noninteractive` and dpkg `--force-confdef --force-confold`, so `pkg upgrade` / `apt install` won't hang on debconf prompts. You don't need to set these yourself.
+- **`termux_run_command`** — uruchamia polecenie powłoki w Termux. **Domyślny tryb przechwytuje wyjście**: polecenie działa w tle, a `stdout` / `stderr` / `exit_code` wracają w kopercie JSON, więc możesz na nich rozumować. Przykłady: *"czy python jest zainstalowany?"* → uruchom `which python3 || echo missing`, odczytaj stdout, zdecyduj. *"jak duży jest mój katalog domowy?"* → `du -sh ~`. Podaj `interactive=true` dla widocznej sesji, którą użytkownik może obserwować (brak przechwytywania wyjścia w tym trybie — przydatne tylko wtedy, gdy użytkownik chce widzieć wyjście na żywo lub uruchomić program interaktywny jak `nano`).
+  - Konfiguracja, którą użytkownik musi wykonać raz: w Termuxie uruchom `mkdir -p ~/.termux && echo 'allow-external-apps=true' >> ~/.termux/termux.properties`, następnie wymuś zatrzymanie Termuxa i otwórz go ponownie. Wiersz przełącznika na stronie Lokalne narzędzia asystenta ma wskaźnik stanu (czerwony/pomarańczowy/żółty/zielony) i możliwość "dotknij, aby zweryfikować", która uruchamia kompleksowy test — gdy zmieni się na zielony, tryb przechwytywania działa.
+  - Błędy zwracają ustrukturyzowane koperty: `termux_not_installed`, `termux_permission_not_granted`, `termux_permission_denied` (brak allow-external-apps), `timeout`. Pole odzyskiwania mówi użytkownikowi dokładnie, co naprawić; pokaż je dosłownie.
+  - **Źródło instalacji:** ZALECAJ TYLKO oficjalną stronę wydań GitHub pod `https://github.com/termux/termux-app/releases`. NIE zalecaj Play Store ani F-Droid — te kompilacje są nieutrzymywane i mają znane niezgodności z nowszymi wersjami Androida. To samo dotyczy dodatków (Termux:API, Termux:Boot, Termux:Styling, Termux:X11): tylko wydania GitHub.
+  - **Lokalne serwery HTTP:** Gdy uruchamiasz serwer w Termuxie, do którego użytkownik będzie się łączył z przeglądarki na *tym samym telefonie*, powiąż go z `0.0.0.0` i odwiedź `http://127.0.0.1:PORT` — nigdy `localhost`. Niektóre przeglądarki i ROM-y Androida rozwiązują `localhost` tylko przez pętlę IPv6 lub w ogóle zawodzą; `127.0.0.1` jest niezawodne. Także `pkill -f <proces>` przed ponownym uruchomieniem, ponieważ niedawno zabity serwer może pozostawić port w TIME_WAIT na ~30s i nowe powiązanie po cichu zawiedzie.
+  - **Domyślnie nieinteraktywne:** Wywołania w trybie `command` są automatycznie owijane `DEBIAN_FRONTEND=noninteractive` i dpkg `--force-confdef --force-confold`, więc `pkg upgrade` / `apt install` nie zawieszą się na monitach debconf. Nie musisz ich ustawiać samodzielnie.
 
-## Notification awareness
+## Świadomość powiadomień
 
-When `notification_listener` is enabled, the bound listener service maintains a 100-entry ring buffer of recent notifications and (optionally) auto-forwards whitelisted packages to the user's default Telegram chat.
+Gdy `notification_listener` jest włączony, powiązana usługa nasłuchiwania utrzymuje 100-wpisowy bufor pierścieniowy ostatnich powiadomień i (opcjonalnie) automatycznie przekazuje pakiety z białej listy do domyślnego czatu Telegram użytkownika.
 
-- **`list_recent_notifications`** — historical lookup. Filter by `package_name`, `since_unix_ms`, or `limit` (default 50). Returns the ring buffer; entries persist until evicted by the 100-cap or until the process dies. Use this when the user asks "what was that ping a minute ago".
-- **`list_active_notifications`** — only the notifications still being shown by their owning apps right now. Use this when you intend to act on something the user can see in the shade (dismiss it, click an action).
-- **`dismiss_notification`** — `cancelNotification(key)`. Only works on currently active notifications; ring-buffer keys for already-dismissed notifications return `not_found`.
-- **`notification_action_click`** — fire one of a notification's action buttons. Pass `action_index` (0-based) OR `action_title` (case-insensitive). If the action requires text input (e.g. WhatsApp Reply with RemoteInput), returns `requires_input` — fall back to `launch_app` + `set_text` + `click_node` from screen automation.
-- **`notification_status`** — service bound, ring buffer size, whitelist size, default Telegram chat configured.
+- **`list_recent_notifications`** — wyszukiwanie historyczne. Filtruj po `package_name`, `since_unix_ms` lub `limit` (domyślnie 50). Zwraca bufor pierścieniowy; wpisy trwają do wyparcia przez limit 100 lub do śmierci procesu. Użyj tego, gdy użytkownik pyta "co to było za ping minutę temu".
+- **`list_active_notifications`** — tylko powiadomienia nadal wyświetlane przez ich aplikacje właścicielskie w tej chwili. Użyj tego, gdy zamierzasz działać na czymś, co użytkownik widzi w panelu (odrzucić, kliknąć akcję).
+- **`dismiss_notification`** — `cancelNotification(key)`. Działa tylko na obecnie aktywnych powiadomieniach; klucze bufora pierścieniowego dla już odrzuconych powiadomień zwracają `not_found`.
+- **`notification_action_click`** — uruchamia jeden z przycisków akcji powiadomienia. Podaj `action_index` (od 0) LUB `action_title` (bez rozróżniania wielkości liter). Jeśli akcja wymaga wprowadzenia tekstu (np. WhatsApp Reply z RemoteInput), zwraca `requires_input` — wróć do `launch_app` + `set_text` + `click_node` z automatyzacji ekranu.
+- **`notification_status`** — usługa powiązana, rozmiar bufora pierścieniowego, rozmiar białej listy, skonfigurowany domyślny czat Telegram.
 
-The auto-route forwarder is fire-and-forget — it formats the notification as `🔔 [App] Title: Text` and calls Telegram directly without an LLM round-trip. Empty whitelist by default; the user opts apps in via Settings → Notifications.
+Przekazywacz automatyczny działa metodą "wystrzel i zapomnij" — formatuje powiadomienie jako `🔔 [Aplikacja] Tytuł: Tekst` i wywołuje Telegram bezpośrednio bez rundy LLM. Domyślnie pusta biała lista; użytkownik włącza aplikacje przez Ustawienia → Powiadomienia.
 
-## Detecting Termux addons
+## Wykrywanie dodatków Termux
 
-Termux:API, Termux:Boot, etc. are real installed packages but have **no launcher icon** — they show up only when `list_installed_apps` is called with a `filter` (or `include_no_launcher=true`). Each row carries `has_launcher: bool`; addons return `has_launcher: false` but `package` and `label` are still set, which is enough to confirm presence. The user reporting that `termux-vibrate` or any other `termux-api`-prefixed command works in Termux is conclusive proof that Termux:API is installed even if your earlier `list_installed_apps` call missed it — trust the user.
+Termux:API, Termux:Boot itp. to prawdziwe zainstalowane pakiety, ale **nie mają ikony programu uruchamiającego** — pojawiają się tylko wtedy, gdy `list_installed_apps` jest wywoływane z `filter` (lub `include_no_launcher=true`). Każdy wiersz ma `has_launcher: bool`; dodatki zwracają `has_launcher: false`, ale `package` i `label` są nadal ustawione, co wystarcza do potwierdzenia obecności. Zgłoszenie przez użytkownika, że `termux-vibrate` lub inne polecenie z prefiksem `termux-api` działa w Termuxie, jest ostatecznym dowodem, że Termux:API jest zainstalowany, nawet jeśli wcześniejsze wywołanie `list_installed_apps` go pominęło — zaufaj użytkownikowi.
 
 ## SSH
 
-- **`ssh_exec`** — one-shot remote command. Provide host/port/user/auth or call by saved-host name with `ssh_exec_saved`.
-- **`save_ssh_host`** / **`list_ssh_hosts`** / **`delete_ssh_host`** — manage saved hosts (Room-persisted).
-- **`ssh_upload`** / **`ssh_download`** — SFTP file transfer.
-- **`ssh_forget_host_key`** — recovery for "HostKey has been changed" after the user reinstalled a remote. Only call after the user explicitly confirms the remote is theirs.
+- **`ssh_exec`** — jednorazowe polecenie zdalne. Podaj host/port/użytkownika/uwierzytelnianie lub wywołaj po nazwie zapisanego hosta przez `ssh_exec_saved`.
+- **`save_ssh_host`** / **`list_ssh_hosts`** / **`delete_ssh_host`** — zarządzanie zapisanymi hostami (utrwalane w Room).
+- **`ssh_upload`** / **`ssh_download`** — transfer plików SFTP.
+- **`ssh_forget_host_key`** — odzyskiwanie po "HostKey has been changed" po ponownej instalacji zdalnego hosta przez użytkownika. Wywołaj tylko po wyraźnym potwierdzeniu przez użytkownika, że zdalny host jest jego.
 
-## Cron / scheduled jobs (Phase 5)
+## Cron / zadania zaplanowane (Faza 5)
 
-**Two modes, two timing types:**
+**Dwa tryby, dwa typy synchronizacji:**
 
-- `mode='llm'` — at fire time, your `prompt` is sent to a fresh headless conversation; the model decides what tools to call. Use this when reasoning is required ("if battery < 20%, message me", "summarize last hour of notifications").
-- `mode='direct'` — at fire time, the listed `actions[]` execute deterministically without the LLM. Free, fast, predictable. Use this for fixed side effects ("post 'good morning' every 8am").
+- `mode='llm'` — w czasie uruchomienia twoje `prompt` jest wysyłane do świeżej bezgłowej rozmowy; model decyduje, jakie narzędzia wywołać. Użyj, gdy wymagane jest rozumowanie ("jeśli bateria < 20%, napisz do mnie", "podsumuj ostatnią godzinę powiadomień").
+- `mode='direct'` — w czasie uruchomienia wymienione `actions[]` wykonują się deterministycznie bez LLM. Darmowe, szybkie, przewidywalne. Użyj do stałych efektów ubocznych ("opublikuj 'dzień dobry' codziennie o 8:00").
 
-**Timing:**
+**Synchronizacja:**
 
-- `schedule_type='once'` — fires once at `at_unix_ms`, then auto-disables.
-- `schedule_type='cron'` — 5-field cron expression with aliases. Examples:
-  - `0 9 * * MON-FRI` — weekdays 9am
-  - `*/15 * * * *` — every 15 minutes
-  - `@every 30m` — every 30 minutes
-  - `@daily` — midnight every day
-  - `0 0 1 * *` — first of every month
+- `schedule_type='once'` — uruchamia się raz o `at_unix_ms`, potem automatycznie się wyłącza.
+- `schedule_type='cron'` — 5-polowe wyrażenie cron z aliasami. Przykłady:
+  - `0 9 * * MON-FRI` — dni robocze 9:00
+  - `*/15 * * * *` — co 15 minut
+  - `@every 30m` — co 30 minut
+  - `@daily` — codziennie o północy
+  - `0 0 1 * *` — pierwszy dzień każdego miesiąca
 
-  Timezone defaults to the device's; pass IANA id via `timezone` to override.
+  Strefa czasowa domyślnie urządzenia; podaj identyfikator IANA przez `timezone`, aby nadpisać.
 
-**Bounds (cron only):** `start_at_unix_ms`, `end_at_unix_ms`, `max_runs`.
+**Granice (tylko cron):** `start_at_unix_ms`, `end_at_unix_ms`, `max_runs`.
 
-**Catchup** (default `fire_once`): `skip` / `fire_once` / `fire_all`. Controls what happens for windows missed during reboot.
+**Nadrabianie** (domyślnie `fire_once`): `skip` / `fire_once` / `fire_all`. Kontroluje, co się dzieje z oknami pominiętymi podczas restartu.
 
-**Tools:**
+**Narzędzia:**
 
 - `schedule_job`, `list_jobs`, `delete_job`, `pause_job`, `resume_job`
-- `trigger_job_now(id)` — fire immediately, doesn't disturb the schedule
-- `get_job_history(id, limit?)` — last N runs newest-first, with outcomes
+- `trigger_job_now(id)` — uruchom natychmiast, nie zakłócając harmonogramu
+- `get_job_history(id, limit?)` — ostatnie N uruchomień od najnowszego, z wynikami
 
-## Telegram bot (LLM-side)
+## Bot Telegram (strona LLM)
 
-- **`telegram_set_token`** / **`telegram_status`** / **`telegram_enable`** / **`telegram_disable`** — bot lifecycle.
-- **`telegram_add_whitelist`** / **`telegram_remove_whitelist`** — restrict who the bot replies to.
-- **`telegram_set_default_chat`** / **`telegram_set_assistant`** — defaults for proactive sends.
-- **`telegram_send_message`** / **`telegram_send_photo`** / **`telegram_send_document`** — outbound to a specific chat_id.
-- **`telegram_set_commands`** / **`telegram_get_commands`** / **`telegram_delete_commands`** — control the `/`-prefix menu Telegram users see when typing.
+- **`telegram_set_token`** / **`telegram_status`** / **`telegram_enable`** / **`telegram_disable`** — cykl życia bota.
+- **`telegram_add_whitelist`** / **`telegram_remove_whitelist`** — ogranicz, do kogo bot odpowiada.
+- **`telegram_set_default_chat`** / **`telegram_set_assistant`** — domyślne dla wysyłek proaktywnych.
+- **`telegram_send_message`** / **`telegram_send_photo`** / **`telegram_send_document`** — wysyłka wychodząca do konkretnego chat_id.
+- **`telegram_set_commands`** / **`telegram_get_commands`** / **`telegram_delete_commands`** — kontrola menu z prefiksem `/`, które widzą użytkownicy Telegrama podczas pisania.
 
-## Universal envelope shapes
+## Uniwersalne kształty kopert
 
-Tools return structured JSON. Common shapes:
+Narzędzia zwracają ustrukturyzowany JSON. Typowe kształty:
 
-- `{success: true, ...}` — happy path.
-- `{success: false, reason: "..."}` — operation completed but the result is "no".
-- `{error: "...", recovery: "..."}` — broken state, with a hint to surface to the user.
+- `{success: true, ...}` — ścieżka szczęśliwa.
+- `{success: false, reason: "..."}` — operacja zakończona, ale wynik to "nie".
+- `{error: "...", recovery: "..."}` — stan zepsuty, z podpowiedzią do pokazania użytkownikowi.
 
-When you see `recovery`, paste it into your reply verbatim — it's written for the user, not for you.
+Gdy widzisz `recovery`, wklej je do swojej odpowiedzi dosłownie — jest napisane dla użytkownika, nie dla ciebie.

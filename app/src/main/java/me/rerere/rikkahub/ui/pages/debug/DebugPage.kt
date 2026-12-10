@@ -196,9 +196,9 @@ private fun MainPage(vm: DebugVM) {
         val toaster = LocalToaster.current
         Button(
             onClick = {
-                toaster.show("测试 ${counter++}")
-                toaster.show("测试 ${counter++}", type = ToastType.Info)
-                toaster.show("测试 ${counter++}", type = ToastType.Error)
+                toaster.show("Test ${counter++}")
+                toaster.show("Test ${counter++}", type = ToastType.Info)
+                toaster.show("Test ${counter++}", type = ToastType.Error)
             }
         ) {
             Text("toast")
@@ -239,7 +239,7 @@ private fun MainPage(vm: DebugVM) {
         Button(
             onClick = {
                 vm.createOversizedConversation(30)
-                toaster.show("正在创建 30MB 超大对话...")
+                toaster.show("Tworzenie ogromnej rozmowy 30MB...")
             }
         ) {
             Text("创建超大对话 (30MB)")
@@ -248,7 +248,7 @@ private fun MainPage(vm: DebugVM) {
         Button(
             onClick = {
                 vm.createConversationWithMessages(1024)
-                toaster.show("正在创建 1024 条消息对话...")
+                toaster.show("Tworzenie rozmowy z 1024 wiadomościami...")
             }
         ) {
             Text("创建 1024 个消息的聊天")
@@ -337,13 +337,13 @@ private fun RecoveryPage(vm: DebugVM) {
                         runCatching { vm.recoverAssistantsFromConversations() }
                             .onSuccess { count ->
                                 when (count) {
-                                    null -> toaster.show("设置尚未加载", type = ToastType.Error)
-                                    0 -> toaster.show("没有需要恢复的助手")
-                                    else -> toaster.show("已恢复 $count 个助手", type = ToastType.Success)
+                                    null -> toaster.show("Ustawienia nie zostały jeszcze załadowane", type = ToastType.Error)
+                                    0 -> toaster.show("Brak asystentów do przywrócenia")
+                                    else -> toaster.show("Przywrócono $count asystentów", type = ToastType.Success)
                                 }
                             }
                             .onFailure {
-                                toaster.show("恢复失败: ${it.message}", type = ToastType.Error)
+                                toaster.show("Błąd przywracania: ${it.message}", type = ToastType.Error)
                             }
                         recovering = false
                     }

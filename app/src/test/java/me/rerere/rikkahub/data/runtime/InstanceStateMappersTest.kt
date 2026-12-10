@@ -112,7 +112,7 @@ class InstanceStateMappersTest {
         )
         assertEquals(setOf(Capability.DEVICE_UI), partial)
         assertEquals(InstanceState.Ready, InstanceStateMappers.appHost(partial))
-        assertEquals("无障碍已开 · 存储未授权", InstanceStateMappers.appHostSubtitle(partial))
+        assertEquals("Dostęp do UI włączony · Brak dostępu do pamięci", InstanceStateMappers.appHostSubtitle(partial))
     }
 
     @Test

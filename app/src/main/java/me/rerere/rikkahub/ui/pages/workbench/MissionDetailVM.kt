@@ -374,7 +374,7 @@ class MissionDetailVM(
                 .getOrElse { error ->
                     forkOutcome.value = ForkOutcome(
                         missionId = "",
-                        message = "分叉失败：${error.message ?: "未知原因"}",
+                        message = "Błąd rozgałęzienia: ${error.message ?: "Nieznany powód"}",
                     )
                     return@launch
                 }

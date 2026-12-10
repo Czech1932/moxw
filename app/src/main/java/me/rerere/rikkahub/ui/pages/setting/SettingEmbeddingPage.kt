@@ -1084,6 +1084,8 @@ private fun EmbeddingLaneChip(text: String, highlight: Boolean = false) {
         } else {
             MaterialTheme.colorScheme.secondary
         },
+        maxLines = 1,
+        softWrap = false,
         modifier = Modifier.padding(start = 6.dp),
     )
 }

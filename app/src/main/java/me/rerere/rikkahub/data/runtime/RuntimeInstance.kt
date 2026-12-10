@@ -19,9 +19,9 @@ import kotlinx.coroutines.flow.Flow
  *   [InstanceRegistry] 都能在裸 JVM 上测。
  */
 enum class InstanceKind(val label: String) {
-    APP_HOST("App 宿主"),
+    APP_HOST("Host aplikacji"),
     SHIZUKU("Shizuku / root"),
-    WORKSPACE("工作区 Ubuntu"),
+    WORKSPACE("Obszar roboczy Ubuntu"),
     SSH("SSH 主机"),
     TERMUX("Termux"),
 }

@@ -186,7 +186,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                             ) {
                                 Icon(HugeIcons.FileImport, null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text(stringResource(R.string.setting_theme_page_import_theme))
+                                Text(stringResource(R.string.setting_theme_page_import_theme), softWrap = false, maxLines = 1)
                             }
                             FilledTonalButton(
                                 onClick = {
@@ -196,7 +196,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                             ) {
                                 Icon(HugeIcons.PlusSign, null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text(stringResource(R.string.setting_theme_page_add_theme))
+                                Text(stringResource(R.string.setting_theme_page_add_theme), softWrap = false, maxLines = 1)
                             }
                         }
                     }
@@ -493,7 +493,7 @@ private fun ImportThemeDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.setting_theme_page_import_theme)) },
+        title = { Text(stringResource(R.string.setting_theme_page_import_theme), softWrap = false, maxLines = 1) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -523,7 +523,7 @@ private fun ImportThemeDialog(
                 },
                 enabled = jsonText.isNotBlank()
             ) {
-                Text(stringResource(R.string.setting_theme_page_import_theme))
+                Text(stringResource(R.string.setting_theme_page_import_theme), softWrap = false, maxLines = 1)
             }
         },
         dismissButton = {

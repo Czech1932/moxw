@@ -135,7 +135,7 @@ fun SettingMoxwAccountPage() {
                             busy = true
                             scope.launch {
                                 runCatching { repository.signOut() }
-                                    .onSuccess { toaster.show("已退出登录", type = ToastType.Success) }
+                                    .onSuccess { toaster.show("Wylogowano", type = ToastType.Success) }
                                     .onFailure { toaster.show(it.toUserMessage(), type = ToastType.Error) }
                                 busy = false
                             }
@@ -166,7 +166,7 @@ fun SettingMoxwAccountPage() {
                                 runCatching { repository.sendVerificationCode(email) }
                                     .onSuccess {
                                         codeSent = true
-                                        toaster.show("验证码已发送，请查收邮箱", type = ToastType.Success)
+                                        toaster.show("Kod weryfikacyjny został wysłany, sprawdź e-mail", type = ToastType.Success)
                                     }
                                     .onFailure { toaster.show(it.toUserMessage(), type = ToastType.Error) }
                                 busy = false
@@ -183,7 +183,7 @@ fun SettingMoxwAccountPage() {
                                 }
                                     .onSuccess {
                                         toaster.show(
-                                            if (mode == MoxwAuthMode.SIGN_UP) "注册成功，已自动登录" else "登录成功",
+                                            if (mode == MoxwAuthMode.SIGN_UP) "Rejestracja udana, zalogowano automatycznie" else "Zalogowano pomyślnie",
                                             type = ToastType.Success,
                                         )
                                         password = ""

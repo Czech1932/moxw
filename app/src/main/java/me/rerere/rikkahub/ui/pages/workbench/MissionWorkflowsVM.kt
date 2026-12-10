@@ -78,9 +78,9 @@ class MissionWorkflowsVM(
             val ok = creation.writeWorkflowDoc(id, template.fileName, template.body, overwrite = false)
             _busy.value = false
             _message.value = if (ok) {
-                "已导入：${template.name}"
+                "Zaimportowano: ${template.name}"
             } else {
-                "导入失败：同名流程可能已存在"
+                "Import nie powiódł się: workflow o tej nazwie już istnieje"
             }
             reload(id)
         }
@@ -99,7 +99,7 @@ class MissionWorkflowsVM(
             _busy.value = true
             val ok = creation.writeWorkflowDoc(id, "$sanitized.md", body, overwrite = false)
             _busy.value = false
-            _message.value = if (ok) "已创建：$sanitized.md" else "创建失败：同名流程可能已存在"
+            _message.value = if (ok) "Utworzono: $sanitized.md" else "Błąd tworzenia: workflow o tej nazwie już istnieje"
             reload(id)
             onCreated(if (ok) "$sanitized.md" else null)
         }
@@ -112,7 +112,7 @@ class MissionWorkflowsVM(
             _busy.value = true
             val ok = creation.writeWorkflowDoc(id, fileName, content, overwrite = true)
             _busy.value = false
-            _message.value = if (ok) "已保存：$fileName" else "保存失败：$fileName"
+            _message.value = if (ok) "Zapisano: $fileName" else "Błąd zapisu: $fileName"
             reload(id)
         }
     }
@@ -129,7 +129,7 @@ class MissionWorkflowsVM(
                 )
             }.getOrDefault(false)
             _busy.value = false
-            _message.value = if (ok) "已删除：$fileName" else "删除失败：$fileName"
+            _message.value = if (ok) "Usunięto: $fileName" else "Błąd usuwania: $fileName"
             reload(id)
         }
     }
