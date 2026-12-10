@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -539,7 +540,7 @@ fun SettingEmbeddingPage() {
                             val entry = offer.entry
                             item(
                                 headlineContent = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(
                                             text = entry.displayName,
                                             maxLines = 1,
@@ -608,7 +609,7 @@ fun SettingEmbeddingPage() {
                             val entry = offer.entry
                             item(
                                 headlineContent = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(
                                             text = entry.displayName,
                                             maxLines = 1,
@@ -1069,6 +1070,8 @@ private fun HeroBadge(text: String) {
             text = text,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurface,
+            softWrap = false,
+            maxLines = 1,
         )
     }
 }

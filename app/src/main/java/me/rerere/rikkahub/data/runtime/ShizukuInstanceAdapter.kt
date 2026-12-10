@@ -103,7 +103,7 @@ class ShizukuInstanceAdapter(
         val subtitle = when {
             status != ShizukuStatus.READY -> "不可用"
             uid == 0 -> "broker 以 root 运行（uid 0）"
-            uid != null -> "uid $uid（adb shell 同级）"
+            uid != null -> "uid $uid (poziom adb shell)"
             else -> "已授权"
         }
 

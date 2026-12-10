@@ -107,7 +107,7 @@ class TermuxInstanceAdapter(
         val subtitle = when {
             state is InstanceState.Ready -> "已安装 · RUN_COMMAND 可用"
             stateName == TermuxIntegration.State.NOT_INSTALLED -> "未安装"
-            else -> "未就绪"
+            else -> "Nie gotowe"
         }
         return listOf(
             RuntimeInstance(

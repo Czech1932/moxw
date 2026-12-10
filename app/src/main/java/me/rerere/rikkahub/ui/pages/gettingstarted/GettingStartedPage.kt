@@ -386,6 +386,8 @@ private fun OptionalBadge() {
             stringResource(R.string.getting_started_optional),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }

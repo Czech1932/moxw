@@ -274,7 +274,7 @@ private fun SectionTitle(text: String) {
 }
 
 private fun stateSentence(state: InstanceState): String = when (state) {
-    is InstanceState.Ready -> "就绪：现在可以直接使用。"
+    is InstanceState.Ready -> "Gotowe: można używać bezpośrednio."
     is InstanceState.NeedsSetup -> state.why
     is InstanceState.Busy -> state.label
     is InstanceState.Unavailable -> state.why

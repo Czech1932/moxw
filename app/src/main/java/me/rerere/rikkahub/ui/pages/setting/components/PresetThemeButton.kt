@@ -108,7 +108,7 @@ fun PresetThemeButton(
             }
         }
         ProvideTextStyle(
-            value = MaterialTheme.typography.labelMedium.copy(
+            value = MaterialTheme.typography.labelSmall.copy(
                 color = scheme.primary,
                 textAlign = TextAlign.Center,
             )

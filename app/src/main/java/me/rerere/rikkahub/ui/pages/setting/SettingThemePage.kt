@@ -182,7 +182,8 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilledTonalButton(
-                                onClick = { showImportDialog = true }
+                                onClick = { showImportDialog = true },
+                                modifier = Modifier.weight(1f),
                             ) {
                                 Icon(HugeIcons.FileImport, null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(4.dp))
@@ -192,7 +193,8 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                                 onClick = {
                                     editingTheme = null
                                     showEditSheet = true
-                                }
+                                },
+                                modifier = Modifier.weight(1f),
                             ) {
                                 Icon(HugeIcons.PlusSign, null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(4.dp))
