@@ -439,11 +439,11 @@ private fun OpenRouterRoutingSection(
     fun textToList(text: String) = text.split(",").map { it.trim() }.filter { it.isNotEmpty() }
 
     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-    Text("OpenRouter routing", style = MaterialTheme.typography.titleSmall)
+    Text("Trasowanie OpenRouter", style = MaterialTheme.typography.titleSmall)
 
     // Sort
     val sortOptions = listOf(null, "price", "throughput", "latency")
-    val sortLabels = listOf("Auto", "Price", "Throughput", "Latency")
+    val sortLabels = listOf("Auto", "Cena", "Przepustowość", "Opóźnienie")
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
         sortOptions.forEachIndexed { index, option ->
             SegmentedButton(
@@ -472,46 +472,46 @@ private fun OpenRouterRoutingSection(
     OutlinedTextField(
         value = listToText(routing.order),
         onValueChange = { onChange(routing.copy(order = textToList(it))) },
-        label = { Text("Provider order (slugs, comma-separated)") },
+        label = { Text("Kolejność providerów (slugi, oddzielone przecinkiem)") },
         placeholder = { Text("anthropic, google-vertex") },
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = listToText(routing.only),
         onValueChange = { onChange(routing.copy(only = textToList(it))) },
-        label = { Text("Only these providers") },
+        label = { Text("Tylko ci providerzy") },
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = listToText(routing.ignore),
         onValueChange = { onChange(routing.copy(ignore = textToList(it))) },
-        label = { Text("Ignore these providers") },
+        label = { Text("Pomiń tych providerów") },
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = listToText(routing.fallbackModels),
         onValueChange = { onChange(routing.copy(fallbackModels = textToList(it))) },
-        label = { Text("Fallback models (ids, comma-separated)") },
+        label = { Text("Modele zapasowe (ID, oddzielone przecinkiem)") },
         placeholder = { Text("anthropic/claude-sonnet-4.5, deepseek/deepseek-chat") },
-        supportingText = { Text("Tried in order when the primary model is down, rate-limited, or refuses") },
+        supportingText = { Text("Próbowane po kolei, gdy główny model jest niedostępny, ograniczony lub odmawia") },
         modifier = Modifier.fillMaxWidth(),
     )
 
-    RoutingToggle("Allow fallbacks beyond the list", routing.allowFallbacks) {
+    RoutingToggle("Zezwalaj na fallbacki spoza listy", routing.allowFallbacks) {
         onChange(routing.copy(allowFallbacks = it))
     }
-    RoutingToggle("Require providers to support all parameters", routing.requireParameters) {
+    RoutingToggle("Wymagaj obsługi wszystkich parametrów", routing.requireParameters) {
         onChange(routing.copy(requireParameters = it))
     }
-    RoutingToggle("Block data-collecting providers", routing.dataCollection == "deny") {
+    RoutingToggle("Blokuj providerów zbierających dane", routing.dataCollection == "deny") {
         onChange(routing.copy(dataCollection = if (it) "deny" else null))
     }
-    RoutingToggle("Zero Data Retention only", routing.zdr) {
+    RoutingToggle("Tylko Zero Data Retention", routing.zdr) {
         onChange(routing.copy(zdr = it))
     }
 
     Text(
-        "Max price (USD per 1M tokens). Leave empty or tap the clear icon for no price limit.",
+        "Maks. cena (USD za 1M tokenów). Zostaw puste lub dotknij ikony czyszczenia, aby nie ustawiać limitu.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -526,7 +526,7 @@ private fun OpenRouterRoutingSection(
                 promptPriceText = it
                 onChange(routing.copy(maxPricePrompt = it.toDoubleOrNull()))
             },
-            label = { Text("Max $/1M prompt") },
+            label = { Text("Maks. $/1M prompt") },
             singleLine = true,
             trailingIcon = {
                 if (promptPriceText.isNotEmpty()) {
@@ -546,7 +546,7 @@ private fun OpenRouterRoutingSection(
                 completionPriceText = it
                 onChange(routing.copy(maxPriceCompletion = it.toDoubleOrNull()))
             },
-            label = { Text("Max $/1M completion") },
+            label = { Text("Maks. $/1M uzupełnienie") },
             singleLine = true,
             trailingIcon = {
                 if (completionPriceText.isNotEmpty()) {
@@ -565,7 +565,7 @@ private fun OpenRouterRoutingSection(
     OutlinedTextField(
         value = listToText(routing.quantizations),
         onValueChange = { onChange(routing.copy(quantizations = textToList(it))) },
-        label = { Text("Quantizations (e.g. fp8, fp16)") },
+        label = { Text("Kwantyzacje (np. fp8, fp16)") },
         modifier = Modifier.fillMaxWidth(),
     )
 }

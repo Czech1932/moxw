@@ -35,7 +35,7 @@ object InstanceStateMappers {
 
         ShizukuStatus.NOT_RUNNING -> InstanceState.NeedsSetup(
             step = SetupStep.START_SERVICE,
-            why = "Shizuku 已安装，但它的服务没有运行（没有可用 binder）。",
+            why = "Shizuku jest zainstalowany, ale jego usługa nie działa (brak dostępnego bindera).",
         )
 
         ShizukuStatus.PERMISSION_DENIED -> InstanceState.NeedsSetup(

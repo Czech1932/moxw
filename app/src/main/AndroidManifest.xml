@@ -138,7 +138,9 @@
     </intent>
   </queries>
 
-  <application
+  <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <application
     android:name=".RikkaHubApp"
     android:largeHeap="true"
     android:allowBackup="true"

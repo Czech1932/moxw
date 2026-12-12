@@ -1,5 +1,7 @@
 package me.rerere.rikkahub.di
 
+import android.os.Environment
+
 import android.content.Context
 import me.rerere.rikkahub.data.files.FileFolders
 import me.rerere.rikkahub.data.files.FilesManager
@@ -86,7 +88,7 @@ val repositoryModule = module {
     single {
         val context: Context = get()
         WorkspaceManager(
-            baseDir = File(context.filesDir, "workspaces"),
+            baseDir = File(Environment.getExternalStorageDirectory(), "MoxwWorkspace").apply { mkdirs() },
             shellRunner = ProotShellRunner(
                 nativeLibraryDir = File(context.applicationInfo.nativeLibraryDir),
             ),

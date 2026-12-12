@@ -1,6 +1,7 @@
 package me.rerere.rikkahub.data.ai.tools.local
 
 import android.content.Context
+import android.os.Environment
 import java.io.File
 
 /**
@@ -34,7 +35,7 @@ object AgentWorkspace {
 
     /** Wire up at app start (RikkaHubApp.onCreate) — idempotent. */
     fun init(context: Context) {
-        val dir = File(context.filesDir, DIR_NAME)
+        val dir = File(Environment.getExternalStorageDirectory(), "MoxwWorkspace/$DIR_NAME").apply { mkdirs() }
         if (!dir.exists()) dir.mkdirs()
         workspaceDir = dir
     }
